@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WIRA Labs — Waste Integration &amp; Resource Alternatives</title>
+  <meta name="description" content="WIRA Labs converts waste glass, construction debris and fabric waste into tiles and surface materials for the built environment. Kangra, Himachal Pradesh and Delhi, India." />
+  <link rel="icon" href="images/wira-browser-icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/wira-browser-icon-180.png" />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.wiralabs.com/" />
+  <meta property="og:title" content="WIRA Labs — Waste Integration &amp; Resource Alternatives" />
+  <meta property="og:description" content="WIRA Labs converts waste glass, construction debris and fabric waste into tiles and surface materials for the built environment. Kangra, Himachal Pradesh and Delhi, India." />
+  <meta property="og:image" content="https://www.wiralabs.com/images/wira-share.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Karla:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky: #2a5888;
+      --sky-light: #78b4d0;
+      --forest: #0e2e18;
+      --forest-mid: #1a4a38;
+      --forest-light: #527052;
+      --leaf: #b0c8b0;
+      --cream: #f2f6f2;
+      --ink: #1a2018;
+      --ink-light: #3a4a3a;
+      --sand: #c8d8c8;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Karla', Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body { background: var(--cream); color: var(--ink); font-family: var(--font-sans); font-weight: 300; line-height: 1.6; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.55rem 3rem;
+      background: rgba(10,26,46,0.88);
+      backdrop-filter: blur(8px);
+      border-bottom: 0.5px solid rgba(120,180,208,0.2);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 1rem; font-family: var(--font-serif); font-size: 1.1rem; color: #eef4ee; }
+    .nav-brand span { display: block; font-family: var(--font-sans); font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sky-light); margin-top: 1px; }
+    .nav-logo { flex: none; color: #fff; }
+    .nav-links { list-style: none; display: flex; gap: 2.5rem; }
+    .nav-links a { font-size: 0.75rem; letter-spacing: 0.1em; color: rgba(238,244,238,0.7); transition: color 0.2s; }
+    .nav-links a:hover { color: #eef4ee; }
+    .nav-cta { font-size: 0.72rem; letter-spacing: 0.1em; padding: 0.45rem 1.1rem; border: 1px solid var(--sky-light); color: var(--sky-light); transition: all 0.2s; }
+    .nav-cta:hover { background: var(--sky-light); color: var(--forest); }
+    .nav-menu { display: none; position: relative; color: #eef4ee; }
+    .nav-menu summary { list-style: none; cursor: pointer; font-size: 0.85rem; letter-spacing: 0.06em; padding: 0.6rem 1.1rem; border: 1px solid var(--sky-light); }
+    .nav-menu summary::-webkit-details-marker { display: none; }
+    .nav-menu ul { position: absolute; right: 0; top: calc(100% + 0.7rem); min-width: 12rem; list-style: none; background: #0a1a2e; border: 1px solid rgba(120,180,208,0.35); }
+    .nav-menu li a { display: block; padding: 0.8rem 1.2rem; font-size: 0.95rem; border-bottom: 1px solid rgba(120,180,208,0.15); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: #0a1a2e;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 66.666%;
+      padding: 0 3rem 5rem;
+    }
+    .hero-kicker { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: #a9d6ea; margin-bottom: 1rem; }
+    .hero-title { font-family: var(--font-serif); font-weight: 300; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.08; color: #eef4ee; margin-bottom: 1.2rem; }
+    .hero-title em { font-style: italic; color: #a9d6ea; }
+    .hero-sub { font-size: 1.05rem; color: rgba(238,244,238,0.9); line-height: 1.65; margin-bottom: 2rem; }
+    .hero-actions { display: flex; gap: 1rem; }
+    .btn-primary { font-size: 0.72rem; letter-spacing: 0.1em; padding: 0.7rem 1.5rem; background: var(--sky-light); color: var(--forest); border: none; cursor: pointer; transition: opacity 0.2s; }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-secondary { font-size: 0.72rem; letter-spacing: 0.1em; padding: 0.7rem 1.5rem; border: 1px solid rgba(238,244,238,0.4); color: #eef4ee; background: transparent; cursor: pointer; transition: all 0.2s; }
+    .btn-secondary:hover { background: rgba(238,244,238,0.1); }
+
+    /* STATS */
+    .stats { display: grid; grid-template-columns: repeat(4,1fr); border-bottom: 0.5px solid var(--leaf); }
+    .stat { padding: 1.8rem 1.5rem; border-right: 0.5px solid var(--leaf); background: var(--cream); }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 300; color: var(--forest-mid); margin-bottom: 0.3rem; line-height: 1.2; }
+    .stat-label { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--forest-light); line-height: 1.4; }
+
+    /* SECTION SHARED */
+    .section-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--forest-light); margin-bottom: 0.8rem; }
+
+    /* ABOUT */
+    .about { padding: 4rem 3rem; display: grid; grid-template-columns: 1fr 1.7fr; gap: 5rem; border-bottom: 0.5px solid var(--leaf); align-items: start; }
+    .about-title { font-family: var(--font-serif); font-weight: 300; font-size: 2rem; line-height: 1.2; color: var(--ink); }
+    .about-body p { font-size: 1rem; line-height: 1.75; color: var(--ink-light); margin-bottom: 1rem; }
+    .about-body p:last-child { margin-bottom: 0; }
+
+    /* PRODUCTS */
+    .products { border-bottom: 0.5px solid var(--leaf); }
+    .products-header { padding: 2rem 3rem 1rem; }
+    .products-header h2 { font-family: var(--font-serif); font-weight: 300; font-size: 2rem; }
+    .products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5px; background: var(--leaf); }
+    .product-card { background: var(--cream); padding: 2.5rem; }
+    .product-tag { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.22rem 0.65rem; border: 1px solid; display: inline-block; margin-bottom: 0.6rem; }
+    .product-tag--glass { color: var(--sky); border-color: var(--sky); }
+    .product-tag--fabric { color: #5a4a7a; border-color: #5a4a7a; }
+    .system-badge { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.18rem 0.6rem; margin-bottom: 1.2rem; margin-left: 0.4rem; }
+    .system-badge--mountain { background: #e8f2e8; color: var(--forest-mid); border: 0.5px solid var(--leaf); }
+    .system-badge--urban { background: #eaeaf4; color: #3a3a6a; border: 0.5px solid #b8b8d8; }
+    .system-badge::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; }
+    .system-badge--mountain::before { background: var(--forest-mid); }
+    .system-badge--urban::before { background: #5a4a7a; }
+    .product-card--mountain { background: var(--cream); border-top: 3px solid var(--forest-mid); padding: 2.5rem; }
+    .product-card--urban { background: #f4f4f8; border-top: 3px solid #5a4a7a; padding: 2.5rem; }
+    .product-img { height: 160px; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; position: relative; overflow: hidden; }
+    .product-img--mountain { background: #ddeadd; color: #7a9a7a; }
+    .product-img--urban { background: #e2e2ee; color: #7a7a9a; }
+    .product-card h3 { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 400; margin-bottom: 0.5rem; }
+    .product-card p { font-size: 0.82rem; line-height: 1.6; margin-bottom: 1rem; }
+    .product-card--mountain p { color: var(--forest-light); }
+    .product-card--urban p { color: #4a4a6a; }
+    .product-spec { font-size: 0.7rem; border-top: 0.5px solid; padding-top: 0.8rem; line-height: 1.7; }
+    .product-card--mountain .product-spec { color: #3a5a3a; border-color: var(--leaf); }
+    .product-card--urban .product-spec { color: #4a4a6a; border-color: #b8b8d8; }
+    .system-intro { font-size: 0.72rem; font-style: italic; line-height: 1.55; padding: 0.7rem 0.9rem; border-left: 2px solid; margin-bottom: 1.2rem; }
+    .system-intro--mountain { border-color: var(--forest-mid); background: #f0f5f0; color: #3a5a3a; }
+    .system-intro--urban { border-color: #5a4a7a; background: #f0f0f6; color: #4a4a6a; }
+
+    /* FOUNDERS */
+    .founders { border-bottom: 0.5px solid var(--leaf); }
+    .founders-header { padding: 2rem 3rem 0; }
+    .founders-header h2 { font-family: var(--font-serif); font-weight: 300; font-size: 2rem; }
+    .founders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5px; background: var(--leaf); margin-top: 1rem; }
+    .founder-card { background: var(--forest); padding: 2.5rem; }
+.founder-img { height: 180px; background: #1e3a1e; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 0.62rem; letter-spacing: 0.1em; color: var(--forest-light); text-transform: uppercase; position: relative; overflow: hidden; }    .founder-label { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sky-light); margin-bottom: 0.4rem; }
+    .founder-name { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 300; color: #eef4ee; margin-bottom: 0.3rem; }
+    .founder-role { font-size: 0.72rem; color: rgba(238,244,238,0.48); margin-bottom: 1rem; }
+    .founder-bio { font-family: var(--font-serif); font-size: 0.95rem; line-height: 1.7; color: rgba(238,244,238,0.72); }
+    .founder-product { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sky-light); margin-top: 1rem; padding-top: 1rem; border-top: 0.5px solid rgba(238,244,238,0.12); }
+
+    /* HOW IT WORKS */
+    .how-step-title { font-family: var(--font-serif); font-size: 1rem; font-weight: 400; margin-bottom: 0.3rem; color: var(--ink); }
+    .how-step-body { font-size: 0.75rem; color: var(--forest-light); line-height: 1.55; }
+    .how { padding: 4rem 3rem; border-bottom: 0.5px solid var(--leaf); }
+    .how-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 0.5px; background: var(--leaf); margin-top: 1.5rem; }
+    .how-step { background: var(--cream); padding: 1.8rem; }
+    .step-num { font-family: var(--font-serif); font-size: 2rem; color: var(--leaf); margin-bottom: 0.5rem; }
+    .how-step h3 { font-family: var(--font-serif); font-size: 1rem; font-weight: 400; margin-bottom: 0.4rem; }
+    .how-step p { font-size: 0.75rem; color: var(--forest-light); line-height: 1.55; }
+
+    /* CONTACT */
+    .contact-header { padding: 4rem 3rem 2rem; display: grid; grid-template-columns: 1fr 1.7fr; gap: 5rem; align-items: end; }
+    .contact-header h2 { font-family: var(--font-serif); font-weight: 300; font-size: 2rem; line-height: 1.2; }
+    .contact-intro { font-size: 0.95rem; line-height: 1.7; color: var(--ink-light); }
+    .contact-intro a { border-bottom: 1px solid var(--forest-light); }
+    .contact-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--leaf); border-top: 1px solid var(--leaf); }
+    .contact-card { background: var(--cream); padding: 2.2rem 1.8rem 2.5rem; display: flex; flex-direction: column; align-items: flex-start; }
+    .contact-card:first-child { padding-left: 3rem; }
+    .contact-card h3 { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 400; margin-bottom: 0.6rem; }
+    .contact-card p { font-size: 0.85rem; line-height: 1.65; color: var(--ink-light); margin-bottom: 1.5rem; }
+    .contact-btn { margin-top: auto; font-size: 0.75rem; letter-spacing: 0.08em; padding: 0.7rem 1.2rem; border: 1px solid var(--forest-mid); color: var(--forest-mid); transition: all 0.2s; }
+    .contact-btn:hover { background: var(--forest-mid); color: #eef4ee; }
+
+    .contact-card { position: relative; transition: background 0.2s; }
+    .contact-card:hover { background: #e3ece3; }
+    .contact-card .contact-btn::after { content: ""; position: absolute; inset: 0; }
+
+    /* FOOTER */
+    footer { padding: 2.5rem 3rem 2rem; display: grid; grid-template-columns: auto 1fr; gap: 2rem 4rem; align-items: start; border-top: 0.5px solid var(--leaf); }
+    .footer-brand { display: flex; align-items: center; gap: 1rem; font-family: var(--font-serif); font-size: 1rem; }
+    .footer-brand span { display: block; font-family: var(--font-sans); font-size: 0.7rem; color: #3f5a3f; margin-top: 2px; }
+    .footer-logo { flex: none; color: #000; }
+    .footer-company { font-style: normal; font-size: 0.78rem; line-height: 1.75; color: var(--ink-light); }
+    .footer-company strong { font-weight: 400; letter-spacing: 0.06em; color: var(--ink); }
+    .footer-note { grid-column: 1 / -1; font-size: 0.7rem; color: #3f5a3f; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1250px) {
+      .hero, .fh { background: #0a1a2e; }
+    }
+    @media (max-width: 900px) {
+      .hero { background: #0a1a2e; }
+      nav { padding: 0.55rem 1.5rem; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-menu { display: block; }
+      .hero-content { width: 100%; padding: 0 1.5rem 4rem; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .about { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.5rem; }
+      .products-grid, .founders-grid { grid-template-columns: 1fr; }
+      .products-header, .founders-header { padding: 2rem 1.5rem 1rem; }
+      .how { padding: 3rem 1.5rem; }
+      .how-steps { grid-template-columns: 1fr 1fr; }
+      .contact-header { grid-template-columns: 1fr; gap: 1rem; padding: 3rem 1.5rem 1.5rem; }
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+      .contact-card, .contact-card:first-child { padding-left: 1.5rem; padding-right: 1.5rem; }
+      footer { grid-template-columns: 1fr; gap: 1.5rem; padding: 2rem 1.5rem; }
+    }
+    @media (max-width: 600px) {
+      .how-steps, .contact-grid { grid-template-columns: 1fr; }
+      .nav-brand span { display: none; }
+    }
+
+    /* ALIGNMENT: outer margins 3rem; right column always starts at the page centre + 2rem */
+    h1, h2, h3, .about-title, .hero-sub, .stat-label, .founder-role, .founder-product, .contact-intro, .product-spec { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    .fc small { text-wrap: balance; }
+    .product-tag { margin-right: 0.4rem; }
+    .system-badge { margin-left: 0; }
+    .stat { padding: 1.8rem 2rem; }
+    .stat:first-child { padding-left: 3rem; }
+    .stat:last-child { padding-right: 3rem; }
+    .contact-card:last-child { padding-right: 3rem; }
+    .contact-card { padding-left: 2rem; padding-right: 2rem; }
+    .products-header, .founders-header { padding: 4rem 3rem 2rem; }
+    .products-header h2, .founders-header h2 { line-height: 1.2; }
+    .founders-grid { margin-top: 0; }
+    @media (min-width: 901px) {
+      .about, .contact-header, .fs { grid-template-columns: 1fr 1fr; column-gap: 4rem; row-gap: 0; align-items: first baseline; }
+      .about > div:first-child, .contact-header > div:first-child { display: contents; }
+      .about .section-label, .contact-header .section-label { grid-column: 1 / -1; }
+      .about-title, .contact-header h2 { grid-column: 1; }
+      .about-body, .contact-intro { grid-column: 2; }
+      .products-grid, .founders-grid { row-gap: 0; }
+      .product-card, .founder-card { padding: 2.5rem 2rem 2.5rem 3rem; }
+      .product-card:last-child, .founder-card:last-child { padding: 2.5rem 3rem 2.5rem 2rem; }
+      /* matching rows line up across the two cards */
+      .product-card, .founder-card { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+      footer { grid-template-columns: 1fr 1fr; column-gap: 4rem; }
+    }
+    @media (min-width: 601px) {
+      .contact-grid { row-gap: 0; }
+      .contact-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; justify-items: start; align-content: start; }
+    }
+    @media (max-width: 900px) {
+      .stat, .stat:first-child, .stat:last-child, .contact-card, .contact-card:first-child, .contact-card:last-child, .product-card, .founder-card { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .products-header, .founders-header { padding: 3rem 1.5rem 1.5rem; }
+      .stat:nth-child(2) { border-right: none; }
+      .stat:nth-child(-n+2) { border-bottom: 0.5px solid var(--leaf); }
+    }
+    @media (min-width: 601px) and (max-width: 900px) {
+      .contact-card:nth-child(n+3) { border-top: 1px solid var(--leaf); }
+    }
+
+    /* BLACK AND WHITE: the glass and fabric photos are the only colour */
+    :root { --sky: #111; --sky-light: #111; --forest: #000; --forest-mid: #111; --forest-light: #555; --leaf: #cfcfcf; --cream: #fff; --ink: #000; --ink-light: #333; }
+    html, body { background: #fff; color: #000; }
+    nav { background: #000; border-bottom: 1px solid #000; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .nav-brand span { color: #bdbdbd; }
+    .nav-links a { color: #e6e6e6; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta, .nav-menu summary { color: #fff; border-color: #fff; }
+    .nav-cta:hover { background: #fff; color: #000; }
+    .nav-menu ul { background: #000; border-color: #555; }
+    .nav-menu li a { border-color: #333; }
+    .hero, .fh { background: #fff; color: #000; }
+    .fh { background: #fff; }
+    .hero-kicker { color: #555; }
+    .hero-title, .hero-title em, .fh h1 { color: #000; }
+    .hero-sub, .fh p { color: #222; }
+    .btn-primary { background: #000; color: #fff; }
+    .btn-secondary { color: #000; border-color: #000; }
+    .btn-secondary:hover { background: #000; color: #fff; }
+    .stats { border-top: 1px solid var(--leaf); }
+    .product-tag--glass, .product-tag--fabric { color: #000; border-color: #000; }
+    .system-badge--mountain, .system-badge--urban { background: #fff; color: #333; border: 1px solid #bbb; }
+    .system-badge--mountain::before, .system-badge--urban::before { background: #000; }
+    .product-card--mountain, .product-card--urban { background: #fff; border-top: 3px solid #000; }
+    .product-card--mountain p, .product-card--urban p { color: #333; }
+    .product-card--mountain .product-spec, .product-card--urban .product-spec { color: #333; border-color: #bbb; }
+    .system-intro--mountain, .system-intro--urban { background: #f5f5f5; border-color: #000; }
+    .how img { filter: grayscale(1) brightness(1.05); }
+    .founder-card { background: #000; }
+    .founders-grid { background: #444; }
+    .founder-img { background: #222; }
+    .founder-label, .founder-product { color: #cfcfcf; }
+    .founder-role { color: #a8a8a8; }
+    .founder-name { color: #fff; }
+    .founder-bio { color: #dcdcdc; }
+    .founder-product { border-color: #444; }
+    .contact-card:hover { background: #f2f2f2; }
+    .contact-btn { color: #000; border-color: #000; }
+    .contact-btn:hover { background: #000; color: #fff; }
+    .contact-intro a { border-color: #000; }
+    .footer-brand span, .footer-note { color: #444; }
+    .fc { background: #000; color: #fff; }
+    .fc p, .fc small { color: #d6d6d6; }
+    .fc p a { border-color: #fff; }
+    .fc .btn-primary { background: #fff; color: #000; }
+    @media (max-width: 900px) {
+      .hero { background: #fff; }
+      .hero-content { padding-top: 8rem; padding-bottom: calc(54vw + 2.5rem); }
+      .fh { background: #fff; padding-top: 8rem; padding-bottom: calc(54vw + 2.5rem); }
+    }
+
+    .fh { border-bottom: 1px solid var(--leaf); }
+
+    .footer-company b, .footer-company strong { font-weight: 700; color: #000; }
+
+    /* MOVING RING: the logo's cut circle; the script at the end of the page turns it */
+    .hero, .fh { position: relative; overflow: hidden; }
+    .fh > *:not(.ring-box) { position: relative; z-index: 2; }
+    .ring-box { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; color: #000; }
+    .ring { position: absolute; display: block; left: 63vw; top: 50%; width: 66vw; height: 66vw; margin-top: -33vw; will-change: transform; }
+    .fh .ring { left: 65vw; top: 7rem; width: 35rem; height: 35rem; margin-top: 0; }
+    @media (max-width: 900px) { .hero .ring, .fh .ring { left: 46vw; top: auto; bottom: -32vw; width: 86vw; height: 86vw; margin-top: 0; } }
+  </style>
+</head>
+<body id="top">
+
+  <nav>
+    <a class="nav-brand" href="#top">
+      <svg class="nav-logo" viewBox="-164 -164 328 328" width="64" height="64" role="img" aria-label="WIRA logo"><path fill="currentColor" d="M-144.270 -76.350A163.2275 163.2275 0 0 1 158.622 38.499L150.204 38.499A155.05974 155.05974 0 0 0 -134.960 -76.350ZM142.370 79.838A163.2275 163.2275 0 0 1 -159.429 -35.011L-151.055 -35.011A155.05974 155.05974 0 0 0 132.926 79.838ZM-98.373 30.367h8.16776v-65.3421h-8.16776zM-49.366 30.367h8.16776v-65.3421h-8.16776zM-73.870 30.367h8.16776v-49.0066h-8.16776zM-90.205 38.535h16.33552v-8.16776h-16.33552zM-65.702 38.535h16.33552v-8.16776h-16.33552zM-24.863 38.535h8.16776v-73.5099h-8.16776zM32.311 -34.975L-0.360 -34.975L-0.360 38.535L7.808 38.535L7.808 -26.807L32.311 -26.807ZM32.311 5.864h8.16776v-32.6711h-8.16776zM36.395 22.199L32.311 22.199L32.311 14.031L28.227 14.031L28.227 5.864L20.060 5.864L20.060 14.031L24.143 14.031L24.143 22.199L28.227 22.199L28.227 30.367L32.311 30.367L32.311 38.535L40.479 38.535L40.479 30.367L36.395 30.367ZM64.982 -26.807h24.5033v-8.16776h-24.5033zM89.486 -26.807L89.486 5.864L64.982 5.864L64.982 -26.807L56.814 -26.807L56.814 38.535L64.982 38.535L64.982 14.031L89.486 14.031L89.486 38.535L97.653 38.535L97.653 -26.807Z"/></svg>
+      <div>WIRA Labs
+        <span>Waste Integration &amp; Resource Alternatives</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#products">products</a></li>
+      <li><a href="#founders">founders</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+    <a href="fund.html" class="nav-cta">Fund us</a>
+    <details class="nav-menu">
+      <summary>Menu</summary>
+      <ul>
+        <li><a href="#about">about</a></li>
+        <li><a href="#products">products</a></li>
+        <li><a href="#founders">founders</a></li>
+        <li><a href="#contact">contact</a></li>
+        <li><a href="fund.html">fund this work</a></li>
+      </ul>
+    </details>
+  </nav>
+
+  <main>
+
+  <section class="hero">
+    <div class="ring-box" aria-hidden="true"><svg class="ring" viewBox="-163.5 -163.5 327 327"><path fill="currentColor" d="M-144.270 -76.350A163.2275 163.2275 0 0 1 158.622 38.499L150.204 38.499A155.05974 155.05974 0 0 0 -134.960 -76.350ZM142.370 79.838A163.2275 163.2275 0 0 1 -159.429 -35.011L-151.055 -35.011A155.05974 155.05974 0 0 0 132.926 79.838Z"/></svg></div>
+    <div class="hero-content">
+      <p class="hero-kicker">India · Est. 2026</p>
+      <h1 class="hero-title">
+        Detouring Margins:<br/>
+        <em>Creating Wealth</em><br/>
+        from Waste for&nbsp;everyone.
+      </h1>
+      <p class="hero-sub">We sit at the point where circular economy enables a principle that can create value from waste, for everyone&nbsp;who&nbsp;builds</p>
+      <div class="hero-actions">
+        <a href="fund.html" class="btn-primary">Fund this work</a>
+        <a href="#about" class="btn-secondary">Learn more →</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Women Empowerment focus</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Products in prototype and sampling stages</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Localised system designs to detour waste from&nbsp;landfills</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">DL + HP</div>
+      <div class="stat-label">Starting with Delhi and Himachal Pradesh</div>
+    </div>
+  </div>
+
+  <section class="about" id="about">
+    <div>
+      <p class="section-label">The problem</p>
+      <h2 class="about-title">Last-mile mountain regions are starting to drown in waste and no existing urban model can help.</h2>
+    </div>
+    <div class="about-body">
+      <p>Every circularity model assumes urban infrastructure — collection systems, processing facilities, formal supply chains. WIRA Labs looks at this as an opportunity to redesign systems and processes -- converting post-consumer and construction-stream waste into products for the built environment. We currently work with glass, construction debris, and fabric waste — supplying to local builders and contractors directly, and licensing material technology to industry partners. Other streams are in development -- the future will not be defined by how much is produced, but by how intelligently existing resources&nbsp;are&nbsp;recycled.</p>
+    </div>
+  </section>
+
+  <section class="products" id="products">
+    <div class="products-header">
+      <p class="section-label">What we make</p>
+      <h2>Our products</h2>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card product-card--mountain">
+        <div>
+          <span class="product-tag product-tag--glass">Waste Glass</span>
+          <span class="system-badge system-badge--mountain">Semi-Rural Systems · Himachal Pradesh</span>
+        </div>
+        <p class="system-intro system-intro--mountain">A last-mile recycling loop for construction glass waste — built in the hills, for the hills. Community collection creates local income. Local processing closes a loop that no urban model reaches. Glass tiles go back into the mountain construction&nbsp;market.</p>
+        <div class="product-img product-img--mountain">
+  <img src="images/glass-panels.jpg" alt="Waste Glass Tiles — WIRA Labs" style="width:100%;height:100%;object-fit:cover;" />
+</div>
+        <h3>Waste Glass Tiles</h3>
+        <p>Construction and demolition glass collected from Kangra Valley villages, segregated and processed locally — transformed into affordable flooring and cladding tiles for the mountain construction market. Job creation at every stage of the supply chain, from collection to&nbsp;production.</p>
+        <div class="product-spec">
+          Material: C&amp;D glass waste · Process: local cold-processing, heat-pressure moulding<br/>
+          Market: mountain construction · flooring &amp; cladding · export B2B<br/>
+          Location: Himachal Pradesh · Made here, for here and&nbsp;everywhere
+        </div>
+      </div>
+
+      <div class="product-card product-card--urban">
+        <div>
+          <span class="product-tag product-tag--fabric">Waste Fabric</span>
+          <span class="system-badge system-badge--urban">Urban Systems · Delhi NCR</span>
+        </div>
+        <p class="system-intro system-intro--urban">An innovation cycle within existing formal systems — working with companies as consultants to create value from their textile waste, within their protocols, audits, and certifications. Entirely separate from the mountain&nbsp;context.</p>
+        <div class="product-img product-img--urban">
+  <img src="images/fabric-panels.jpg" alt="Waste Fabric Acoustic Panels — WIRA Labs" style="width:100%;height:100%;object-fit:cover;" />
+</div>
+        <h3>Waste Fabric Acoustic Panels</h3>
+        <p>Textile waste sourced from corporate and manufacturing partners in Delhi NCR, transformed into acoustic insulation panels for interior design and sound insulation markets. A B2B consultancy model that works within existing waste management systems — not&nbsp;outside&nbsp;them.</p>
+        <div class="product-spec">
+          Material: corporate &amp; manufacturing textile waste · Process: compression &amp; bonding<br/>
+          Market: interior design · showrooms · sound insulation · export<br/>
+          Location: Delhi NCR · B2B consultancy within formal systems
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <section class="how">
+    <p class="section-label">How it works</p>
+
+    <img src="images/howitworks-wiralabs-2026.jpg" width="2000" height="1117" loading="lazy" style="width:100%;height:auto;" alt="Drawing of two loops. Himachal Pradesh: villages collect waste glass, it is processed locally, pressed into tiles and used in mountain homes. Delhi NCR: factory textile waste is sorted, shredded and pressed into panels for interiors." />
+  </section>
+
+  <section class="founders" id="founders">
+    <div class="founders-header">
+      <p class="section-label">The people</p>
+      <h2>Founded by</h2>
+    </div>
+    <div class="founders-grid">
+        <div class="founder-card">
+        <div class="founder-img">
+  <img src="images/founder-vijay.jpg" alt="Vijay Kowshik — Co-Founder WIRA Labs" style="width:100%;height:100%;object-fit:cover;" />
+</div>
+        <p class="founder-label">Co-Founder</p>
+        <p class="founder-name">Vijay Kowshik</p>
+        <p class="founder-role">Glass Artist&nbsp;· Material and Machinery Innovator&nbsp;· Delhi, Himachal Pradesh, West&nbsp;Bengal,&nbsp;India</p>
+        <p class="founder-bio">A glass artist with decades of practice in material transformation. Vijay brings deep expertise in the properties of glass — how it breaks, how it can be remade, energy efficient machine research and design; and what can be achieved with advanced skill and&nbsp;intention.</p>
+        <p class="founder-product">Guiding — Glass Material and Machinery</p>
+      </div>
+    <div class="founder-card">
+        <div class="founder-img">
+  <img src="images/founder-vaibhavi.jpg" alt="Vaibhavi Kowshik — Co-Founder WIRA Labs" style="width:100%;height:100%;object-fit:cover;" />
+</div>
+        <p class="founder-label">Co-Founder</p>
+        <p class="founder-name">Vaibhavi Kowshik</p>
+        <p class="founder-role">Artist&nbsp;· Design Researcher&nbsp;· Social Entrepreneur&nbsp;· Kangra, Himachal&nbsp;Pradesh</p>
+        <p class="founder-bio">Working at the intersection of art, ecology, and circular economy in the Western Himalayas. Vaibhavi has spent years documenting waste accumulation, building community supply chains, and developing circularity models that can function with low tech infrastructure and grow out of informal community&nbsp;engagement.</p>
+        <p class="founder-product">Running — Waste Glass Tiles and Waste Fabric Acoustic&nbsp;Panels</p>
+      </div>
+</div>
+  </section>
+  
+  <section class="contact" id="contact">
+    <div class="contact-header">
+      <div>
+        <p class="section-label">Contact</p>
+        <h2>Talk to WIRA Labs</h2>
+      </div>
+      <p class="contact-intro"><a href="mailto:wiraworksindia@gmail.com">wiraworksindia@gmail.com</a></p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Project enquiries</h3>
+        <p>Building or renovating? Tell us about your space. Our glass tiles and fabric panels are at the sampling stage, and we'd like to hear what your project&nbsp;needs.</p>
+        <a class="contact-btn" href="mailto:wiraworksindia@gmail.com?subject=Project%20enquiries&amp;body=Hello%20WIRA%20Labs%2C%0D%0A%0D%0AMy%20project%3A%0D%0ALocation%3A%0D%0AApproximate%20area%3A%0D%0ATimeline%3A%0D%0A%0D%0AName%20and%20phone%3A">Tell us about it</a>
+      </div>
+      <div class="contact-card">
+        <h3>Collaboration</h3>
+        <p>Do you have waste glass, construction debris or fabric offcuts? Or a lab, factory or craft skill to share? Let's work out what we can make&nbsp;together.</p>
+        <a class="contact-btn" href="mailto:wiraworksindia@gmail.com?subject=Collaboration&amp;body=Hello%20WIRA%20Labs%2C%0D%0A%0D%0AWho%20we%20are%3A%0D%0AWhere%20we%20are%20based%3A%0D%0AWhat%20we%20would%20like%20to%20do%20together%3A%0D%0A%0D%0AName%20and%20phone%3A">Collaborate with us</a>
+      </div>
+      <div class="contact-card">
+        <h3>Stay in touch</h3>
+        <p>Receive occasional updates on our material research, test results, new samples and upcoming&nbsp;projects.</p>
+        <a class="contact-btn" href="mailto:wiraworksindia@gmail.com?subject=Stay%20in%20touch&amp;body=Hello%20WIRA%20Labs%2C%0D%0A%0D%0APlease%20add%20me%20to%20your%20updates%20list.%0D%0A%0D%0AName%3A%0D%0AI%20am%20a%20%28architect%2C%20builder%2C%20homeowner%2C%20student%2C%20other%29%3A">Add me to the list</a>
+      </div>
+      <div class="contact-card">
+        <h3>Media</h3>
+        <p>Writing or filming about waste materials, social impact or mountain ecosystems? Our workshop is set up. Tell us about your story, and we'll plan a good time to explore it&nbsp;further.</p>
+        <a class="contact-btn" href="mailto:wiraworksindia@gmail.com?subject=Media&amp;body=Hello%20WIRA%20Labs%2C%0D%0A%0D%0APublication%20or%20channel%3A%0D%0AWhat%20the%20story%20is%20about%3A%0D%0ADeadline%2C%20if%20any%3A%0D%0A%0D%0AName%20and%20phone%3A">Write to us</a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-brand">
+      <svg class="footer-logo" viewBox="-164 -164 328 328" width="72" height="72" role="img" aria-label="WIRA logo"><path fill="currentColor" d="M-144.270 -76.350A163.2275 163.2275 0 0 1 158.622 38.499L150.204 38.499A155.05974 155.05974 0 0 0 -134.960 -76.350ZM142.370 79.838A163.2275 163.2275 0 0 1 -159.429 -35.011L-151.055 -35.011A155.05974 155.05974 0 0 0 132.926 79.838ZM-98.373 30.367h8.16776v-65.3421h-8.16776zM-49.366 30.367h8.16776v-65.3421h-8.16776zM-73.870 30.367h8.16776v-49.0066h-8.16776zM-90.205 38.535h16.33552v-8.16776h-16.33552zM-65.702 38.535h16.33552v-8.16776h-16.33552zM-24.863 38.535h8.16776v-73.5099h-8.16776zM32.311 -34.975L-0.360 -34.975L-0.360 38.535L7.808 38.535L7.808 -26.807L32.311 -26.807ZM32.311 5.864h8.16776v-32.6711h-8.16776zM36.395 22.199L32.311 22.199L32.311 14.031L28.227 14.031L28.227 5.864L20.060 5.864L20.060 14.031L24.143 14.031L24.143 22.199L28.227 22.199L28.227 30.367L32.311 30.367L32.311 38.535L40.479 38.535L40.479 30.367L36.395 30.367ZM64.982 -26.807h24.5033v-8.16776h-24.5033zM89.486 -26.807L89.486 5.864L64.982 5.864L64.982 -26.807L56.814 -26.807L56.814 38.535L64.982 38.535L64.982 14.031L89.486 14.031L89.486 38.535L97.653 38.535L97.653 -26.807Z"/></svg>
+      <div>WIRA LABS INDIA
+        <span>Delhi and Himachal Pradesh, India</span>
+      </div>
+    </div>
+    <address class="footer-company">
+      <strong>WIRA WORKS PRIVATE LIMITED</strong><br/>
+      CIN U38300DL2026PTC466991<br/>
+      <b>Registered Office:</b> T-13, Terrace room, Rear Side, Green Park Extension, Delhi&nbsp;110016<br/>
+      <b>Site Workshop:</b> Ramnagar, PO Tatehel, Tehsil Panchrukhi, Palampur, Dist.&nbsp;Kangra, Himachal&nbsp;Pradesh&nbsp;176103
+    </address>
+    <p class="footer-note">© 2026 WIRA WORKS PRIVATE LIMITED</p>
+  </footer>
+
+  <script>
+    // close the phone menu after a choice
+    document.querySelectorAll('.nav-menu a').forEach(function (a) {
+      a.addEventListener('click', function () { a.closest('details').removeAttribute('open'); });
+    });
+  </script>
+  <script>
+    // One button for every visitor: open their email app; if nothing opens on a computer, open Gmail instead
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (window.matchMedia('(pointer: coarse)').matches) return; // phones always have an email app
+        var opened = false;
+        function yes() { opened = true; }
+        window.addEventListener('blur', yes);
+        document.addEventListener('visibilitychange', yes);
+        setTimeout(function () {
+          window.removeEventListener('blur', yes);
+          document.removeEventListener('visibilitychange', yes);
+          if (opened) return;
+          var u = new URL(a.href), q = new URLSearchParams(u.search);
+          window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(u.pathname) +
+            '&su=' + encodeURIComponent(q.get('subject') || '') + '&body=' + encodeURIComponent(q.get('body') || ''), '_blank');
+        }, 900);
+      });
+    });
+  </script>
+  <script>
+    // The ring stays in place and only turns: once when the page opens, then its opening
+    // follows the cursor. On phones it turns as you scroll. It rests as the logo is drawn.
+    (function () {
+      var ring = document.querySelector('.ring'), box = document.querySelector('.ring-box');
+      if (!ring || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var hero = box.parentElement, CUT = Math.atan2(-55.7, -153); // where the opening sits in the logo
+      var a = -200, speed = 0, target = 0, running = false, last = 0;
+      function step(now) {
+        var dt = last ? Math.min((now - last) / 1000, 0.04) : 0.016; last = now;
+        speed += ((target - a) * 14 - speed * 7.6) * dt; a += speed * dt;
+        if (Math.abs(target - a) < 0.03 && Math.abs(speed) < 0.05) { a = target; speed = 0; running = false; }
+        ring.style.transform = 'rotate(' + a.toFixed(3) + 'deg)';
+        if (running) requestAnimationFrame(step);
+      }
+      function turn(t) { target = t; if (!running) { running = true; last = 0; requestAnimationFrame(step); } }
+      hero.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        var h = hero.getBoundingClientRect(), s = getComputedStyle(ring), r = parseFloat(s.width) / 2;
+        var dx = e.clientX - (h.left + parseFloat(s.left) + r), dy = e.clientY - (h.top + parseFloat(s.top) + parseFloat(s.marginTop) + r);
+        if (Math.hypot(dx, dy) < r * 0.18) return;
+        var want = (Math.atan2(dy, dx) - CUT) * 180 / Math.PI;
+        turn(want + 360 * Math.round((target - want) / 360));      // shortest way round
+      });
+      hero.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') turn(360 * Math.round(a / 360)); });
+      if (window.matchMedia('(hover: none)').matches)
+        window.addEventListener('scroll', function () { turn(window.scrollY * 0.35); }, { passive: true });
+      turn(0);
+    })();
+  </script>
+</body>
+</html>
